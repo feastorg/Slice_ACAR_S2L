@@ -148,7 +148,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 10V X5R"
+		(property "Value" "10u 16V X5R"
 			(at 0 1.68 270)
 			(layer "F.Fab")
 			(uuid "7b31818a-acc2-4730-820a-c05ad9b6f16b")
@@ -2032,7 +2032,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 10V X5R"
+		(property "Value" "10u 16V X5R"
 			(at 0 1.68 180)
 			(layer "F.Fab")
 			(uuid "07a4100a-0f8b-42a9-8593-f784bcf6ad18")
@@ -7686,7 +7686,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 10V X5R"
+		(property "Value" "10u 16V X5R"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "4aed1394-993a-49a8-a5f0-a0086217ce8f")

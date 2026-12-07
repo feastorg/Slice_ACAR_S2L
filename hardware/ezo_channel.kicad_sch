@@ -2910,25 +2910,25 @@
 		(dnp no)
 		(uuid "1eb81432-4979-4084-b891-1b0496b3952d")
 		(property "Reference" "C9"
-			(at 215.9 102.87 0)
+			(at 210.82 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "10uF"
-			(at 215.9 105.41 0)
+		(property "Value" "10u 16V X5R"
+			(at 210.82 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
@@ -4104,7 +4104,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100n 50V X7R"
 			(at 88.9 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4354,13 +4354,13 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100n 50V X7R"
 			(at 226.06 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify left)
 			)

@@ -131,18 +131,23 @@ Slices.
 
 | Nano pin | Net | Use |
 | --- | --- | --- |
-| D2 | E_STOP | slot bus |
+| D2 | E_STOP | slot bus, through R3 (1k); R2 (100k) pulls it to GND |
 | D3 | INT | slot bus |
 | D4 | SYNC | slot bus |
 | A4 / A5 | I2C_DAT / I2C_CLK | slot bus I2C |
 | D5 | CH1_OFF | carrier OFF |
 | D7 | CH1_TX | Nano TX to carrier RX (proxy) |
 | D8 | CH1_RX | carrier TX to Nano RX (proxy) |
-| D12 | LED | WS2812 status LED |
+| D12 | LED | status LED D1, a side-emitting WS2812B-4020 at the bottom edge |
 
 D5, D7 and D8 keep the 2022 board's channel-1 pins; D6, D9 and D10
 (its channel 2) are free here and carry channel 2 on Slice_ACAR_L2L.
 The status LED, on D5 in the Slice template, moves to D12.
+
+E_STOP (bus pin 6) reaches D2 through R3 (1k), and R2 (100k) pulls
+D2 to GND, so an open, unplugged or unseated line reads LOW, which is
+stop. There is no pull-up in hardware, and firmware must read D2 without
+the internal pull-up.
 
 OFF has no pull-up on this board; the carrier pulls it up itself. Drive it
 open-drain: output LOW turns the carrier and its EZO off, input (high

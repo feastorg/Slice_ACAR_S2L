@@ -9326,7 +9326,7 @@
 		)
 		(uuid "8b4486c5-99cb-481b-aeb5-8eea34854702")
 	)
-	(text "Slot bus links JP1-JP4: bridged solder jumpers\nbetween J2 and the Nano. Cut one to take the Nano\noff that line; U3 and Qwiic J1\nstay on the J2 side. E_STOP reaches\nD2 through R3 (1k)."
+	(text "Slot bus links JP1-JP4: bridged solder jumpers\nbetween J2 and the Nano. Cut one to take the Nano\noff that line; U3 and Qwiic J1 stay on the J2 side.\nE_STOP reaches D2 through R3 (1k); R2 (100k)\npulls D2 down, so an open line reads LOW (stop)."
 		(exclude_from_sim no)
 		(at 76.2 135.89 0)
 		(effects
@@ -9848,7 +9848,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 96.52 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -9896,6 +9896,175 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 104.14 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "457f2744-287b-4c76-b9a9-1ff09c0693fa")
+		(property "Reference" "R2"
+			(at 106.68 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 106.68 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 104.14 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Pulls the bus e-stop line down: an open line reads LOW (stop)"
+			(at 104.14 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 104.14 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "20486515-442e-4dc7-bd67-75a4addabfad")
+		)
+		(pin "2"
+			(uuid "88b402d0-c28e-4ffc-bdf3-96a3639c8fcd")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 104.14 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f67cf597-ccf2-4a62-b50f-e79d1b530d21")
+		(property "Reference" "#PWR0406"
+			(at 104.14 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 104.14 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0afe80d4-8834-4a0a-a953-d945cb0ecb98")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR0406")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(wire
 		(pts
 			(xy 92.71 181.61) (xy 83.82 181.61)
@@ -9918,13 +10087,39 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 181.61) (xy 109.22 181.61)
+			(xy 100.33 181.61) (xy 104.14 181.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6fae5523-b2aa-4460-ae93-bad2e9b11f69")
+	)
+	(wire
+		(pts
+			(xy 104.14 181.61) (xy 109.22 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5bea75ae-b5f2-4d94-a5c0-264cfcc91009")
+	)
+	(wire
+		(pts
+			(xy 104.14 181.61) (xy 104.14 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5de17a01-4cfd-4370-90e8-992928b24c11")
+	)
+	(junction
+		(at 104.14 181.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "132f36d4-d144-4dfe-913b-2ceca8033450")
 	)
 	(label "E_STOP/D2"
 		(at 109.22 181.61 0)

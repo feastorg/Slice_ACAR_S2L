@@ -6930,7 +6930,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100n 50V X7R"
 			(at 44.45 95.8786 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7174,7 +7174,7 @@
 		(fields_autoplaced yes)
 		(uuid "32d4b980-678b-4a51-a970-9fff003bbb30")
 		(property "Reference" "C3"
-			(at 44.45 104.5 0)
+			(at 43.43 104.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7184,13 +7184,13 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22u 10V"
-			(at 44.45 106.6736 0)
+		(property "Value" "22u 10V X5R"
+			(at 43.43 106.674 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -7442,13 +7442,13 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10u 10V X5R"
 			(at 88.9 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -7927,13 +7927,13 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10u 10V X5R"
 			(at 119.38 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -8321,7 +8321,7 @@
 		(fields_autoplaced yes)
 		(uuid "bd6296d5-5edf-4cf1-99fb-e05739a3220a")
 		(property "Reference" "C4"
-			(at 57.15 104.7686 0)
+			(at 56.13 104.769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8331,13 +8331,13 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22u 10V"
-			(at 57.15 107.3086 0)
+		(property "Value" "22u 10V X5R"
+			(at 56.13 107.309 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -8723,25 +8723,25 @@
 		(dnp no)
 		(uuid "d95bafc8-f2a4-427b-9cf4-bb99f4bea973")
 		(property "Reference" "C7"
-			(at 38.1 77.47 0)
+			(at 34.29 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100n 50V X7R"
-			(at 38.1 80.01 0)
+			(at 34.29 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
@@ -8980,13 +8980,13 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 25V"
+		(property "Value" "10u 25V X5R"
 			(at 25.4 67.3037 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -10528,7 +10528,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1u"
+		(property "Value" "100n 50V X7R"
 			(at 158.115 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)

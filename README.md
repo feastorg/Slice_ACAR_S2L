@@ -1,4 +1,4 @@
-# 1-Channel Atlas EZO Carrier (ACAR S2L)
+# 1-Channel Atlas EZO Carrier (ACAR_S2L)
 
 A BREAD Slice that carries one Atlas Scientific EZO circuit on an Atlas
 Electrically Isolated EZO Carrier Board Gen 2. Any EZO circuit the
@@ -6,12 +6,110 @@ carrier supports fits: pH, ORP, dissolved oxygen, conductivity, RTD
 temperature and others. The carrier provides the galvanic isolation and
 the probe's SMA connector.
 
-Slice_ACAR_S2L is the small (S, 70 x 100 mm), 2-layer, one-channel
-board, with the Nano at the fleet's standard position. The two-channel
-board is Slice_ACAR_L2L (L format). Both grew out of the 2022 pH and
-dissolved-oxygen board SLC_PHDO.
+Slice_ACAR_S2L is the one-channel S board, with the Nano at the fleet's
+standard position. The two-channel board is Slice_ACAR_L2L (L format).
+Both grew out of the 2022 pH and dissolved-oxygen board SLC_PHDO.
 
-> **Status:** laid out, not built or tested (first revision, G3 r1).
+**Board:** S, 70 × 100 mm · **MCU:** Arduino Nano, socketed ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
+
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_ACAR_S2L/)
+
+## Connections
+
+| Ref | Label on the board | What it carries |
+| --- | --- | --- |
+| J1 | none | Qwiic jack (JST SH, 4 pin): pin 1 GND, 2 +3V3, 3 SDA, 4 SCL, on the slot bus I2C |
+| J3 | none | Carrier cable: pin 1 VCC (3.3 V or 5 V, set by SW1), 2 OFF, 3 GND, 4 TX/SDA, 5 RX/SCL |
+
+J3's pin 1 (VCC) is the end of the header nearer the board's top edge
+and the bus edge. The probe plugs into the carrier's own SMA jack, not
+into the Slice; see Fitting the carrier.
+
+## Nano pin map
+
+| Nano pin | Net | Use |
+| --- | --- | --- |
+| D2 | E_STOP | E-stop input, LOW = stop: slot bus, through R3 (1k); R2 (100k) pulls it to GND |
+| D3 | INT | slot bus |
+| D4 | SYNC | slot bus |
+| A4 / A5 | I2C_DAT / I2C_CLK | slot bus I2C |
+| D5 | CH1_OFF | carrier OFF |
+| D7 | CH1_TX | Nano TX to carrier RX (proxy) |
+| D8 | CH1_RX | carrier TX to Nano RX (proxy) |
+| D12 | LED | status LED D1, a side-emitting WS2812B-4020 at the bottom edge |
+
+D5, D7 and D8 keep the 2022 board's channel-1 pins; D6, D9 and D10
+(its channel 2) are free here and carry channel 2 on Slice_ACAR_L2L.
+The status LED, on D5 in the Slice template, moves to D12.
+
+E_STOP (bus pin 6) reaches D2 through R3 (1k), and R2 (100k) pulls
+D2 to GND, so an open, unplugged or unseated line reads LOW, which is
+stop. There is no pull-up in hardware, and firmware must read D2 without
+the internal pull-up.
+
+OFF has no pull-up on this board; the carrier pulls it up itself. Drive it
+open-drain: output LOW turns the carrier and its EZO off, input (high
+impedance) turns them on. Do not drive it high: a 5 V high would reach a
+3.3 V carrier in direct mode.
+
+## Status
+
+- Built: not yet built. The silkscreen title reads "G3 r1 11-2026".
+- Tested: no bench records.
+- Known issues: [#9](https://github.com/feastorg/Slice_ACAR_S2L/issues/9)
+  (buck jogs, e-stop firmware, Qwiic placement, panel notch and the
+  first build, left after core v1),
+  [#7](https://github.com/feastorg/Slice_ACAR_S2L/issues/7) (move the
+  mode switch to the front edge if it fits) and
+  [#2](https://github.com/feastorg/Slice_ACAR_S2L/issues/2) (revive as
+  ACAR: a 2-channel Atlas EZO carrier).
+
+## Use
+
+### Modes
+
+A slide switch (SW1) with two positions sets both the carrier's supply
+and where its two data lines go. Each end of SW1 is marked on the silk;
+the slider joins both commons to the two pins at one end.
+
+| SW1 end (silk) | Carrier supply | Carrier TX/SDA, RX/SCL go to | Who talks to the EZO |
+| --- | --- | --- | --- |
+| `3V3 I2C`, direct (pads 1, 6) | 3.3 V | the slot bus SDA and SCL | the host (Loaf controller), over I2C |
+| `5V UART`, proxy (pads 3, 4) | 5 V | the Nano's UART pins | the Nano, over UART |
+
+The carrier pulls its data lines up to its own supply through 4.7 kOhm. A
+carrier on the slot bus therefore always runs at 3.3 V, so it never pulls
+a 3.3 V host's SDA and SCL up toward 5 V. A pull-up on the switch's control
+line selects the UART side if the switch is between positions, which keeps
+a carrier off the slot bus.
+
+Direct mode needs no Slice firmware: the host reads the EZO at its own I2C
+address. Proxy mode needs Nano firmware that relays EZO traffic; it does
+not exist yet.
+
+#### Changing the mode
+
+1. On the bench, set the EZO's protocol: `I2C,n` for direct mode, or
+   `Baud,n` for proxy mode (Atlas EZO datasheets).
+2. Power the Slice off.
+3. Move SW1 to the end marked for the mode. On a new board, check it
+   once with a meter before a carrier goes on: J3 pin 1 reads 3.3 V
+   with SW1 at the `3V3 I2C` end and 5 V at the `5V UART` end.
+
+An EZO left in UART mode on the slot bus drives SDA from its TX line and
+can hang the bus.
+
+A direct-mode carrier adds its 4.7 kOhm pull-ups to the host's own.
+Keep to at most two direct-mode carriers on one bus, across all
+Slices.
+
+### Firmware
+
+None yet. Direct mode needs none; proxy mode needs Nano firmware that
+relays EZO traffic. Firmware for this board must read the e-stop (D2)
+with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
+requires of a G3 board.
 
 ## Fitting the carrier
 
@@ -90,70 +188,6 @@ a cable notch, are pending
 [bread-infra#43](https://github.com/feastorg/bread-infra/issues/43).
 Until then, cut the notch above in a stock panel by hand.
 
-## Modes
-
-A slide switch (SW1) with two positions sets both the carrier's supply
-and where its two data lines go. Each end of SW1 is marked on the silk;
-the slider joins both commons to the two pins at one end.
-
-| SW1 end (silk) | Carrier supply | Carrier TX/SDA, RX/SCL go to | Who talks to the EZO |
-| --- | --- | --- | --- |
-| `3V3 I2C`, direct (pads 1, 6) | 3.3 V | the slot bus SDA and SCL | the host (Loaf controller), over I2C |
-| `5V UART`, proxy (pads 3, 4) | 5 V | the Nano's UART pins | the Nano, over UART |
-
-The carrier pulls its data lines up to its own supply through 4.7 kOhm. A
-carrier on the slot bus therefore always runs at 3.3 V, so it never pulls
-a 3.3 V host's SDA and SCL up toward 5 V. A pull-up on the switch's control
-line selects the UART side if the switch is between positions, which keeps
-a carrier off the slot bus.
-
-Direct mode needs no Slice firmware: the host reads the EZO at its own I2C
-address. Proxy mode needs Nano firmware that relays EZO traffic; it does
-not exist yet.
-
-### Changing the mode
-
-1. On the bench, set the EZO's protocol: `I2C,n` for direct mode, or
-   `Baud,n` for proxy mode (Atlas EZO datasheets).
-2. Power the Slice off.
-3. Move SW1 to the end marked for the mode. On a new board, check it
-   once with a meter before a carrier goes on: J3 pin 1 reads 3.3 V
-   with SW1 at the `3V3 I2C` end and 5 V at the `5V UART` end.
-
-An EZO left in UART mode on the slot bus drives SDA from its TX line and
-can hang the bus.
-
-A direct-mode carrier adds its 4.7 kOhm pull-ups to the host's own.
-Keep to at most two direct-mode carriers on one bus, across all
-Slices.
-
-## Pin map (Arduino Nano)
-
-| Nano pin | Net | Use |
-| --- | --- | --- |
-| D2 | E_STOP | slot bus, through R3 (1k); R2 (100k) pulls it to GND |
-| D3 | INT | slot bus |
-| D4 | SYNC | slot bus |
-| A4 / A5 | I2C_DAT / I2C_CLK | slot bus I2C |
-| D5 | CH1_OFF | carrier OFF |
-| D7 | CH1_TX | Nano TX to carrier RX (proxy) |
-| D8 | CH1_RX | carrier TX to Nano RX (proxy) |
-| D12 | LED | status LED D1, a side-emitting WS2812B-4020 at the bottom edge |
-
-D5, D7 and D8 keep the 2022 board's channel-1 pins; D6, D9 and D10
-(its channel 2) are free here and carry channel 2 on Slice_ACAR_L2L.
-The status LED, on D5 in the Slice template, moves to D12.
-
-E_STOP (bus pin 6) reaches D2 through R3 (1k), and R2 (100k) pulls
-D2 to GND, so an open, unplugged or unseated line reads LOW, which is
-stop. There is no pull-up in hardware, and firmware must read D2 without
-the internal pull-up.
-
-OFF has no pull-up on this board; the carrier pulls it up itself. Drive it
-open-drain: output LOW turns the carrier and its EZO off, input (high
-impedance) turns them on. Do not drive it high: a 5 V high would reach a
-3.3 V carrier in direct mode.
-
 ## Power
 
 - U1 (AP63205) makes +5V from the bus +12V: the Nano, the LED, the carrier in
@@ -173,10 +207,6 @@ with I2C/UART jumpers and ran both carriers from 5 V. This revision keeps
 its socket order and Nano pins and adds the switched supply, the 3.3 V
 rail, local decoupling and the G3 S-format Nano template, r2 (12 V buck,
 slot bus links, option-B Nano supply, mounting).
-
-## Documentation
-
-Please refer to the [docs](/docs) for more info.
 
 ---
 

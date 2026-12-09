@@ -13,7 +13,7 @@ Both grew out of the 2022 pH and dissolved-oxygen board SLC_PHDO.
 **Board:** S, 70 × 100 mm · **MCU:** Arduino Nano, socketed ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_ACAR_S2L/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_ACAR_S2L/)
 
 ## Connections
 

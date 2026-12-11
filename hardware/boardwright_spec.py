@@ -1,1 +1,0 @@
-REVIEW = {"ground": ["GND"], "islands": ["GND"], "tidy": ["*"], "bends": [("*", ["acute", "square"])], "margin": [("*", 0.05)], "segments": [("*", 0)], "via_in_pad": ["*"], "jogs": [("*", 1.0)], "near": [("C7.1", "D1.2", 6.0)]}

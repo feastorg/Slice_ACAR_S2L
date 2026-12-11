@@ -779,6 +779,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -790,6 +791,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3718,6 +3720,125 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "KMLib_Mechanical:Cable_Exit_W5.1mm"
+		(layer "F.Cu")
+		(uuid "6a8229d5-dd73-4c70-9eed-e3ff2488965c")
+		(at 192.6 121.6)
+		(descr "Cable-exit marker: where a cable from a plug that stays inside the case leaves through the slice front panel. No pads, no 3D model, not in the BOM or the position files, not in the schematic. Place the origin on the board's front edge, at the middle of the cable's crossing, with the cable leaving toward +x. The courtyard is 5.1 mm, the width the cable takes along the edge as it crosses the panel face (0 to 2.3 mm past the edge). The board excepts zones.front_edge for it in slice.yaml and declares the cable's top above the board in hardware.heights; the case library cuts a panel notch over the courtyard, 0.5 mm wider on each side and 0.5 mm above that height")
+		(tags "cable exit panel notch marker slice case front edge")
+		(property "Reference" "CE1"
+			(at 1.15 -3.55 0)
+			(layer "F.Fab")
+			(uuid "3b16d284-206e-4cfd-a978-5dad83c2186f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Cable_Exit_W5.1mm"
+			(at 1.15 3.55 0)
+			(layer "F.Fab")
+			(uuid "a7784c6b-c4e4-4c2c-ac20-f06d2604719c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "235280cd-404e-4cd4-9d8e-c365d145e9d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Cable-exit marker for a slice front-panel notch"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20200cf5-cf62-4de6-a3de-e06a928ed11a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start 0 -2.55)
+			(end 2.3 2.55)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "28a4a3d7-1854-474a-a397-30e6f356fe3c")
+		)
+		(fp_line
+			(start -3 0)
+			(end 2.3 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ba518fd2-acd6-4283-8bea-0779c765d8cd")
+		)
+		(fp_line
+			(start 2.3 0)
+			(end 1.5 -0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "71ad3b73-bea3-4d12-be92-e898457f395c")
+		)
+		(fp_line
+			(start 2.3 0)
+			(end 1.5 0.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ca1c6898-8bdd-4418-a732-1388170b0b82")
+		)
+		(fp_rect
+			(start 0 -2.55)
+			(end 2.3 2.55)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "a8521cbf-0273-43ff-81e8-69ca3cbec281")
+		)
+		(fp_text user "${REFERENCE}"
+			(at -1.5 -1 0)
+			(layer "F.Fab")
+			(uuid "f2f11e9d-f560-4484-b5c1-d19b772a2d63")
+			(effects
+				(font
+					(size 0.6 0.6)
+					(thickness 0.09)
+				)
+			)
+		)
+		(embedded_fonts no)
 	)
 	(footprint "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
 		(layer "F.Cu")
@@ -7461,6 +7582,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7472,6 +7594,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)

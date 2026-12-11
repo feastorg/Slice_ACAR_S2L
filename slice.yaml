@@ -19,8 +19,12 @@ hardware:
     reason: the Qwiic jack sits on the bus-side edge, facing the case wall, so a Qwiic cable reaches it only with the slice out of the case
     retire_by: the next board revision puts J1 on the front edge
     issue: 9
+  - item: zones.front_edge:CE1
+    reason: CE1 marks where the probe coax leaves through the front panel; the case notches the panel over it
+    issue: https://github.com/feastorg/bread-mechanical/issues/27
   heights:
     A2: 20.4
+    CE1: 8.2
   mcu:
     form_factor: nano
   core: v1

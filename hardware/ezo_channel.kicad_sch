@@ -4745,7 +4745,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KMLib_Boards_Modules:Atlas_EZO_Carrier_Gen2_Mount"
+		(property "Footprint" "KMLib_Boards_Modules:Atlas_EZO_Carrier_Gen2_Mount_3-16in"
 			(at 233.68 71.12 0)
 			(hide yes)
 			(show_name no)

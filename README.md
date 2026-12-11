@@ -127,14 +127,17 @@ modified before it goes on:
 3. **Cut the rear socket tails.** Cut the three tails of the rear EZO
    socket row flush with the carrier's bottom (0.5 mm or less), so
    the cable housing passes under them.
-4. **Use 6 mm standoffs** (#4-40 or M3), not the 11 mm ones in the
-   Atlas kit; the cable runs under the carrier in that gap. On 6 mm
-   the carrier with its EZO stands about 21.3 mm above the Slice
-   (6 mm standoff, 1.6 mm carrier board, 8.7 mm EZO socket, 5.0 mm of
-   EZO above the socket), against the 21.6 mm the slice case leaves
-   above the board: about 0.3 mm to spare, so check on the first
-   build that the lid closes; a taller lid is the fallback. On 11 mm
-   it would stand about 26.3 mm.
+4. **Use 3/16 in (4.78 mm) #4-40 female-female hex standoffs**, 3/16 in
+   across flats (RAF 2052-440-AL or equal), not the 11 mm ones in the
+   Atlas kit, with a #4-40 x 5/32 in pan screw at each end; the cable
+   runs under the carrier in that gap. The EZO top then stands about
+   18.4 mm above the Slice: 4.78 mm standoff, 1.59 mm carrier board,
+   7.0 mm EZO socket (carrier datasheet, Gen 2, V 1.6, page 2) and
+   5.0 mm of EZO above the socket (EZO-pH datasheet, V 6.2, page 6:
+   10.8 mm overall, of which 5.8 mm is pin). With the taller parts of
+   Atlas's 3D model (8.7 mm socket, 5.29 mm EZO) it is 20.4 mm, which
+   `slice.yaml` declares. The slice case roof is 21.57 mm above the
+   board. On the kit's 11 mm standoffs it would stand 24.6-26.6 mm.
 
 The Slice keeps both copper layers 4 mm clear of each A2 hole centre,
 so a #4-40 screw head (4.6 mm), a #4-40 or M3 nut, or a 1/4-in hex
@@ -145,11 +148,13 @@ its schematic does not show which ground, isolated or not, those rings
 join.
 
 The Dupont housing on the new header then lies under the carrier, in
-the 6 mm gap. The five wires turn toward the carrier's DC/DC
+the 4.78 mm gap. The header plastic, 1 mm off the carrier, and the
+housing reach about 3.5 mm below the carrier, about 1.1 mm above the
+Slice; with the header plastic flush on the carrier that is about
+2.1 mm. The five wires turn toward the carrier's DC/DC
 converter side, pass under the converter and rise to J3 beside the
 carrier. The board keeps the space under the carrier free: no part
-inside the carrier's outline, Slice parts at most 2.1 mm tall under the
-housing and at most 1.8 mm under the wire path.
+inside the carrier's outline.
 
 ### The cable
 

@@ -8507,12 +8507,12 @@
 			)
 		)
 	)
-	(footprint "KMLib_Boards_Modules:Atlas_EZO_Carrier_Gen2_Mount"
+	(footprint "KMLib_Boards_Modules:Atlas_EZO_Carrier_Gen2_Mount_3-16in"
 		(layer "F.Cu")
 		(uuid "f22eccd5-79f0-4375-83af-dcbc9de28d21")
 		(at 167.35 67.8 114)
-		(descr "Mount for the Atlas Scientific Electrically Isolated EZO Carrier Board Gen 2: four 3.2 mm NPTH on a 24 x 34 mm rectangle for its #4-40 standoffs; carrier 32 x 42 mm. No pads: the carrier connects by its own 5-wire Dupont cable from its right-angle header (VCC, OFF, GND, TX/SDA, RX/SCL) to a separate 1x05 2.54 mm male header placed beside the carrier's pin edge (+x). Geometry from Atlas's 3D model")
-		(tags "Atlas Scientific EZO carrier isolated Gen 2 mounting standoff")
+		(descr "Mount for the Atlas Scientific Electrically Isolated EZO Carrier Board Gen 2: four 3.2 mm NPTH on a 24 x 34 mm rectangle for its #4-40 standoffs; carrier 32 x 42 mm. No pads: the carrier connects by its own 5-wire Dupont cable from its right-angle header (VCC, OFF, GND, TX/SDA, RX/SCL) to a separate 1x05 2.54 mm male header placed beside the carrier's pin edge (+x). Geometry from Atlas's 3D model. Variant for 3/16 in (4.78 mm) #4-40 female-female hex standoffs, RAF 2052-440-AL or equal, in place of the kit's 11 mm: the model is the carrier alone, its PCB bottom 4.78 mm above the board. The EZO circuit is not modelled; declare the stack in slice.yaml hardware.heights")
+		(tags "Atlas Scientific EZO carrier isolated Gen 2 mounting standoff 3/16in 4.78mm")
 		(property "Reference" "A2"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -9140,9 +9140,9 @@
 			(uuid "2967d821-4bb8-4f9d-8286-93400b5d6c36")
 		)
 		(embedded_fonts no)
-		(model "${KMLIB_LOCAL}/3dmodels/Boards_Modules.3dshapes/EZO_Carrier_Board_Electrically_Isolated.STEP"
+		(model "${KMLIB_LOCAL}/3dmodels/Boards_Modules.3dshapes/EZO_Carrier_Board_Electrically_Isolated_NoStandoffs.STEP"
 			(offset
-				(xyz 15.773 45.918 -15.712)
+				(xyz 15.773 45.918 -21.932)
 			)
 			(scale
 				(xyz 1 1 1)

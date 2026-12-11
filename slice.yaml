@@ -19,6 +19,8 @@ hardware:
     reason: the Qwiic jack sits on the bus-side edge, facing the case wall, so a Qwiic cable reaches it only with the slice out of the case
     retire_by: the next board revision puts J1 on the front edge
     issue: 9
+  heights:
+    A2: 20.4
   mcu:
     form_factor: nano
   core: v1

@@ -178,20 +178,25 @@ RG-174), and leaves through a notch in the front panel:
 
 | Notch | Slot frame | Board frame (x from the bus edge, y from the top edge) |
 | --- | --- | --- |
-| centre | A -32.7 | y 82.7, at the front edge (x 70) |
-| width | 5.5 mm along A | y 79.95 to 85.45 |
-| height | open bottom to N 9.0 | about 10.3 mm above the top copper |
+| centre | A -31.82 | y 81.8, at the front edge (x 70) |
+| width | 6.1 mm along A, -34.87 to -28.77 | y 78.75 to 84.85 |
+| height | open bottom to N 7.43 | 8.7 mm above the top copper |
 
-The slice case does not cut this notch yet. Its tooling
-(bread-mechanical `slice-case/design/synth/tools/resolve.py`) makes a
-front-panel notch only for a top-side part whose courtyard crosses the
-board's front edge; this board has none (the jack and plug stay
-inside), and there is no enclosure modifier for a panel notch (the
-modifiers are `wall_notches`, `floor_reliefs` and `roof_windows`, for
-the tray). The front-zone constraints, and a way for a board to declare
-a cable notch, are pending
-[bread-infra#43](https://github.com/feastorg/bread-infra/issues/43).
-Until then, cut the notch above in a stock panel by hand.
+CE1 (`KMLib_Mechanical:Cable_Exit_W5.1mm`, no pads, not in the BOM or
+the position files) marks where the coax crosses the panel face.
+`slice.yaml` excepts it from `zones.front_edge` and declares the coax
+top, 8.2 mm above the top copper, in `hardware.heights`. The case
+library cuts the notch over CE1's courtyard, 0.5 mm wider on each side,
+from the slot up to 0.5 mm above the coax: N -1.27 + 8.2 + 0.5 = N 7.43.
+
+The jack points 66 degrees off the panel's normal. A 20 to 21 mm plug
+ends about 5 mm short of the front edge, so the coax, turning toward the
+panel on the 15 mm radius from the end of the plug, crosses the 2.0 mm
+panel face at 34 to 36 degrees and spans y 79.26 to 84.33, 5.07 mm; CE1
+is 5.1 mm wide. The SMA axis sits 2.0 mm above the carrier's bottom face
+(Atlas's STEP model), so on the 4.78 mm standoffs it is 6.78 mm above
+the top copper, and the coax tops out at 8.18 mm (N 6.91), above the
+slot's N 6.0 top.
 
 ## Power
 

@@ -56,6 +56,8 @@ impedance) turns them on. Do not drive it high: a 5 V high would reach a
 ## Status
 
 - Built: not yet built. The silkscreen title reads "G3 r1 11-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records.
 - Known issues: [#9](https://github.com/feastorg/Slice_ACAR_S2L/issues/9)
   (buck jogs, e-stop firmware, Qwiic placement, panel notch and the

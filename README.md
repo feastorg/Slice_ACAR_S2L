@@ -42,7 +42,7 @@ carrier.
 
 | Nano pin | Net | Use |
 | --- | --- | --- |
-| D2 | E_STOP | E-stop input, LOW = stop: slot bus, through R3 (1k); R2 (100k) pulls it to GND |
+| D2 | E_STOP | E-stop input, LOW = stop, through the buffer U4 |
 | D3 | INT | slot bus |
 | D4 | SYNC | slot bus |
 | A4 / A5 | I2C_DAT / I2C_CLK | slot bus I2C |
@@ -55,10 +55,10 @@ D5, D7 and D8 keep the 2022 board's channel-1 pins; D6, D9 and D10
 (its channel 2) are free here and carry channel 2 on Slice_ACAR_L2L.
 The status LED, on D5 in the Slice template, moves to D12.
 
-E_STOP (bus pin 6) reaches D2 through R3 (1k), and R2 (100k) pulls
-D2 to GND, so an open, unplugged or unseated line reads LOW, which is
-stop. There is no pull-up in hardware, and firmware must read D2 without
-the internal pull-up.
+E_STOP (bus pin 6) reaches the buffer U4 (74LVC1G17) through R3 (1k), and U4
+drives D2 through R6 (1k). R2 (100k) pulls U4's input to GND, so an open, unplugged or unseated line reads LOW, which is
+stop. There is no pull-up in hardware. See [Firmware](#firmware) before you
+load a sketch.
 
 OFF has no pull-up on this board; the carrier pulls it up itself. Drive it
 open-drain: output LOW turns the carrier and its EZO off, input (high
@@ -90,11 +90,10 @@ never be driven high. The status LED is on D12 and stays dark.
 
 ## Use
 
-**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
-Nano's +5V. From there current runs back through the buck (L1, then U1's
-internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
-the Loaf shares that bus, so one laptop port may try to power them all. Power
-the Loaf first, or take the Slice out.
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at
+most), so it stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an
+unpowered Loaf: do not plug USB into a Slice there. Unplug it before you switch the Loaf off: other
+Slices may lack this protection.
 
 ### Modes
 
@@ -144,9 +143,13 @@ pH 99, conductivity 100 and RTD 102.
 ### Firmware
 
 None yet. Direct mode needs none; proxy mode needs Nano firmware that
-relays EZO traffic. Firmware for this board must read the e-stop (D2)
-with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
-requires of a G3 board.
+relays EZO traffic.
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U4 keeps
+such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
+Do not run example sketches that use pins 2 to 5: D3 and D4 are INT and SYNC, and D5 is CH1_OFF, which must never
+be driven high.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 ## Fitting the carrier
 

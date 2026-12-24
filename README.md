@@ -19,8 +19,12 @@ Both grew out of the 2022 pH and dissolved-oxygen board SLC_PHDO.
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J1 | none | Qwiic jack (JST SH, 4 pin): pin 1 GND, 2 +3V3, 3 SDA, 4 SCL, on the slot bus I2C |
+| J1 | none | 3.3 V supply, untranslated bus lines (JST SH, 4 pin): pin 1 GND, 2 +3V3, 3 SDA, 4 SCL, on the slot bus I2C |
 | J3 | none | Carrier cable: pin 1 VCC (3.3 V or 5 V, set by SW1), 2 OFF, 3 GND, 4 TX/SDA, 5 RX/SCL |
+
+J1 has the Qwiic plug, and its supply pin is 3.3 V, but SDA and SCL are the slot
+bus lines with no translation. 3V3, 5 V bus lines: do not plug a 3.3 V sensor
+into it on a 5 V bus.
 
 J3's pin 1 (VCC) is the end of the header nearer the board's top edge
 and the bus edge. The probe plugs into the carrier's own SMA jack, not

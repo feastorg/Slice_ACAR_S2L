@@ -421,12 +421,11 @@
 		(property "Reference" "D2"
 			(at -0.127 -1.905 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0b93ddc5-0372-4e78-a508-b27b9984932a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -3742,14 +3741,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP4"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "264d034f-c5c5-4c52-9ef4-357da57e3291")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -4021,14 +4019,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP3"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "94a160c0-c92f-4cdc-b503-00321f704ad4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -4301,7 +4298,7 @@
 		(descr "Through hole angled socket strip, 1x10, 2.54mm pitch, 8.51mm socket length, single row (from Kicad 4.0.7), script generated")
 		(tags "Through hole angled socket strip THT 1x10 2.54mm single row")
 		(property "Reference" "J2"
-			(at -4.38 -2.77 0)
+			(at -2.3 -2.95 0)
 			(layer "F.SilkS")
 			(uuid "00872d21-0edf-4396-b19a-3496a187e80d")
 			(effects
@@ -5750,14 +5747,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP2"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "77cafd59-8586-4e7d-a67b-90637cb34f61")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -6029,14 +6025,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP1"
-			(at 0 -1.8 0)
+			(at 2.37 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "49004fc6-dd8f-4b74-80e0-d353f11f741f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.6)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -10768,7 +10763,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7uH Isat>=1.4A"
+		(property "Value" "4.7uH Isat>=3A"
 			(at 0 -2.28 180)
 			(layer "B.Fab")
 			(uuid "f999fb15-c6b0-4900-a6fd-facedab6c9d5")
@@ -11096,17 +11091,6 @@
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
 	)
-	(gr_text "${SOURCE_STAMP}"
-		(at 157.6 41.0 0)
-		(layer "F.SilkS")
-		(uuid "d75aa754-a56e-59ee-b78d-50ac366107ca")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "3V3 I2C"
 		(at 133.05 63.05 90)
 		(layer "F.SilkS")
@@ -11249,6 +11233,17 @@
 			(justify left top)
 		)
 	)
+	(gr_text "3V3 SUPPLY,\n5V BUS LINES"
+		(at 130.2 75.3 0)
+		(layer "F.SilkS")
+		(uuid "93a5e329-df18-5b83-9cdb-03c05a6eb940")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
 	(gr_text "JP: BUS"
 		(at 134.4 103.5 0)
 		(layer "F.SilkS")
@@ -11257,6 +11252,28 @@
 			(font
 				(size 0.8 0.8)
 				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "VCC"
+		(at 147 78 0)
+		(layer "F.SilkS")
+		(uuid "6beea0c5-f19a-5ec1-bb08-907dcfddf2af")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "${SOURCE_STAMP}"
+		(at 157.6 41 0)
+		(layer "F.SilkS")
+		(uuid "d75aa754-a56e-59ee-b78d-50ac366107ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -11282,6 +11299,28 @@
 				(thickness 0.15)
 			)
 			(justify left)
+		)
+	)
+	(gr_text "HEADER"
+		(at 161.66 55.01 24)
+		(layer "F.SilkS")
+		(uuid "68c81867-8069-5a7b-a6c0-561f561ce82e")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SMA"
+		(at 173.04 80.59 24)
+		(layer "F.SilkS")
+		(uuid "3c46826b-719a-557d-839a-8d01a735510d")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
 		)
 	)
 	(gr_text "ARDUINO NANO"
@@ -11461,7 +11500,7 @@
 	)
 	(segment
 		(start 150.2 72.85)
-		(end 151.05 72)
+		(end 151.3 71.75)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "GND")
@@ -11469,7 +11508,7 @@
 	)
 	(segment
 		(start 137.5 86.29)
-		(end 137.5 88.475)
+		(end 137.5 88.65)
 		(width 1)
 		(layer "F.Cu")
 		(net "GND")
@@ -11748,7 +11787,7 @@
 		(uuid "6fba0c37-605c-4206-ad1b-e1021bbbe596")
 	)
 	(via
-		(at 151.05 72)
+		(at 151.3 71.75)
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")
@@ -11756,7 +11795,7 @@
 		(uuid "7c5db93f-67a6-4879-8acd-13e402babd60")
 	)
 	(via
-		(at 137.5 88.475)
+		(at 137.5 88.65)
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")

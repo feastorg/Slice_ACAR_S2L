@@ -31,8 +31,8 @@ and the bus edge. **Check pin 1 to VCC before power:** the plug has no key, and 
 cable turned round puts the supply on RX/SCL.
 
 **Stack bus dead after fitting the carrier? Check its cable first.** In `3V3 I2C` a cable
-turned round puts the carrier's supply pin on the slot's SCL, so no Slice in the stack
-may answer. In `5V UART`, once firmware holds TX HIGH, it makes the Nano's D7
+turned round puts the carrier's supply pin on the slot's SCL, so the whole stack can
+go silent. In `5V UART`, once firmware holds TX HIGH, it makes the Nano's D7
 supply the carrier: 53 to 82 mA from a pin rated 40 mA.
 
 The probe plugs into the carrier's own SMA jack, not into the Slice; see Fitting the
@@ -67,7 +67,8 @@ impedance) turns them on. Do not drive it high: a 5 V high would reach a
 
 **Do not use bread-slice-core's `StatusLed` on this board.** It drives D5, which here
 is CH1_OFF: LOW at start switches the carrier and its EZO off, and the EZO is gone
-from the bus as if it were broken. The status LED is on D12 and stays dark.
+from the bus as if it were broken. Each colour change then puts 5 V pulses on that line, which must
+never be driven high. The status LED is on D12 and stays dark.
 
 ## Status
 

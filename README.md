@@ -57,8 +57,8 @@ The status LED, on D5 in the Slice template, moves to D12.
 
 E_STOP (bus pin 6) reaches D2 through R3 (1k), and R2 (100k) pulls
 D2 to GND, so an open, unplugged or unseated line reads LOW, which is
-stop. There is no pull-up in hardware, and firmware must read D2 without
-the internal pull-up.
+stop. There is no pull-up in hardware. See [Firmware](#firmware) before you
+load a sketch.
 
 OFF has no pull-up on this board; the carrier pulls it up itself. Drive it
 open-drain: output LOW turns the carrier and its EZO off, input (high
@@ -144,9 +144,13 @@ pH 99, conductivity 100 and RTD 102.
 ### Firmware
 
 None yet. Direct mode needs none; proxy mode needs Nano firmware that
-relays EZO traffic. Firmware for this board must read the e-stop (D2)
-with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
-requires of a G3 board.
+relays EZO traffic.
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3 and D4 are INT and SYNC, and D5 is CH1_OFF, which must never
+be driven high.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 ## Fitting the carrier
 

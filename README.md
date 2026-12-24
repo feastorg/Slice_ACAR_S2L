@@ -3,7 +3,7 @@
 A BREAD Slice that carries one Atlas Scientific EZO circuit on an Atlas
 Electrically Isolated EZO Carrier Board Gen 2. Any EZO circuit the
 carrier supports fits: pH, ORP, dissolved oxygen, conductivity, RTD
-temperature and others. The carrier provides the galvanic isolation and
+temperature and others, but not the EZO Embedded Flow Meter Totalizer. The carrier provides the galvanic isolation and
 the probe's SMA connector.
 
 Slice_ACAR_S2L is the one-channel S board, with the Nano at the fleet's
@@ -19,15 +19,16 @@ Both grew out of the 2022 pH and dissolved-oxygen board SLC_PHDO.
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J1 | none | 3.3 V supply, untranslated bus lines (JST SH, 4 pin): pin 1 GND, 2 +3V3, 3 SDA, 4 SCL, on the slot bus I2C |
-| J3 | none | Carrier cable: pin 1 VCC (3.3 V or 5 V, set by SW1), 2 OFF, 3 GND, 4 TX/SDA, 5 RX/SCL |
+| J1 | `3V3 SUPPLY, 5V BUS LINES` | 3.3 V supply, untranslated bus lines (JST SH, 4 pin): pin 1 GND, 2 +3V3, 3 SDA, 4 SCL, on the slot bus I2C |
+| J3 | `VCC` at pin 1 | Carrier cable: pin 1 VCC (3.3 V or 5 V, set by SW1), 2 OFF, 3 GND, 4 TX/SDA, 5 RX/SCL |
 
 J1 has the Qwiic plug, and its supply pin is 3.3 V, but SDA and SCL are the slot
 bus lines with no translation. 3V3, 5 V bus lines: do not plug a 3.3 V sensor
 into it on a 5 V bus.
 
 J3's pin 1 (VCC) is the end of the header nearer the board's top edge
-and the bus edge. The probe plugs into the carrier's own SMA jack, not
+and the bus edge. **Check pin 1 to VCC before power:** the plug has no key, and a
+cable turned round puts the supply on RX/SCL. The probe plugs into the carrier's own SMA jack, not
 into the Slice; see Fitting the carrier.
 
 ## Nano pin map
@@ -60,18 +61,28 @@ impedance) turns them on. Do not drive it high: a 5 V high would reach a
 ## Status
 
 - Built: not yet built. The silkscreen title reads "G3 r1 11-2026".
+- Hand parts: A1 (Arduino A000005), D1, J2 (Sullins PPTC101LGBN-RC), J3, SW1 (C&K
+  JS202011CQN) and U2 (AP7361C-33E).
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records.
 - Known issues: [#9](https://github.com/feastorg/Slice_ACAR_S2L/issues/9)
   (buck jogs, e-stop firmware, Qwiic placement, panel notch and the
   first build, left after core v1),
+  [#13](https://github.com/feastorg/Slice_ACAR_S2L/issues/13) (the carrier's
+  height is worked out from drawings, not measured),
   [#7](https://github.com/feastorg/Slice_ACAR_S2L/issues/7) (move the
   mode switch to the front edge if it fits) and
   [#2](https://github.com/feastorg/Slice_ACAR_S2L/issues/2) (revive as
   ACAR: a 2-channel Atlas EZO carrier).
 
 ## Use
+
+**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
+Nano's +5V. From there current runs back through the buck (L1, then U1's
+internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
+the Loaf shares that bus, so one laptop port may try to power them all. Power
+the Loaf first, or take the Slice out.
 
 ### Modes
 
@@ -89,6 +100,10 @@ carrier on the slot bus therefore always runs at 3.3 V, so it never pulls
 a 3.3 V host's SDA and SCL up toward 5 V. A pull-up on the switch's control
 line selects the UART side if the switch is between positions, which keeps
 a carrier off the slot bus.
+
+**Use `3V3 I2C` only on a 3.3 V bus** (a Raspberry Pi wired straight to the
+Loaf). On a 5 V bus the bus would pull a 3.3 V carrier's lines up to 5 V: use
+`5V UART` there, and note that its firmware does not exist yet.
 
 Direct mode needs no Slice firmware: the host reads the EZO at its own I2C
 address. Proxy mode needs Nano firmware that relays EZO traffic; it does
@@ -110,6 +125,10 @@ A direct-mode carrier adds its 4.7 kOhm pull-ups to the host's own.
 Keep to at most two direct-mode carriers on one bus, across all
 Slices.
 
+**Give each EZO its own address first,** with `I2C,n`. Two of one type collide on
+the bus, on this Slice or on another. As shipped, dissolved oxygen is 97, ORP 98,
+pH 99, conductivity 100 and RTD 102.
+
 ### Firmware
 
 None yet. Direct mode needs none; proxy mode needs Nano firmware that
@@ -119,9 +138,12 @@ requires of a G3 board.
 
 ## Fitting the carrier
 
+Order the SMA version of the carrier.
+
 The carrier lies flat on four standoffs over the top right of the
 Slice (A2: four holes, no pads), turned so its SMA jack points toward
-the front panel and down, toward the Nano's USB side. The carrier is
+the front panel and down, toward the Nano's USB side. Its holes also fit turned
+round by 180 degrees: go by `SMA` and `HEADER` on the silk. The carrier is
 modified before it goes on:
 
 1. **Take the kit header off.** Desolder the right-angle 1x05 header
@@ -135,7 +157,8 @@ modified before it goes on:
    the cable housing passes under them.
 4. **Use 3/16 in (4.78 mm) #4-40 female-female hex standoffs**, 3/16 in
    across flats (RAF 2052-440-AL or equal), not the 11 mm ones in the
-   Atlas kit, with a #4-40 x 5/32 in pan screw at each end; the cable
+   Atlas kit, with a #4-40 x 1/8 in pan screw at each end (two 5/32 in
+   ones can meet inside the standoff); the cable
    runs under the carrier in that gap. The EZO top then stands about
    18.4 mm above the Slice: 4.78 mm standoff, 1.59 mm carrier board,
    7.0 mm EZO socket (carrier datasheet, Gen 2, V 1.6, page 2) and

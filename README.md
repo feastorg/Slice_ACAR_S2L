@@ -42,7 +42,7 @@ carrier.
 
 | Nano pin | Net | Use |
 | --- | --- | --- |
-| D2 | E_STOP | E-stop input, LOW = stop: slot bus, through R3 (1k); R2 (100k) pulls it to GND |
+| D2 | E_STOP | E-stop input, LOW = stop, through the buffer U4 |
 | D3 | INT | slot bus |
 | D4 | SYNC | slot bus |
 | A4 / A5 | I2C_DAT / I2C_CLK | slot bus I2C |
@@ -55,8 +55,8 @@ D5, D7 and D8 keep the 2022 board's channel-1 pins; D6, D9 and D10
 (its channel 2) are free here and carry channel 2 on Slice_ACAR_L2L.
 The status LED, on D5 in the Slice template, moves to D12.
 
-E_STOP (bus pin 6) reaches D2 through R3 (1k), and R2 (100k) pulls
-D2 to GND, so an open, unplugged or unseated line reads LOW, which is
+E_STOP (bus pin 6) reaches the buffer U4 (74LVC1G17) through R3 (1k), and U4
+drives D2 through R6 (1k). R2 (100k) pulls U4's input to GND, so an open, unplugged or unseated line reads LOW, which is
 stop. There is no pull-up in hardware. See [Firmware](#firmware) before you
 load a sketch.
 
@@ -145,9 +145,9 @@ pH 99, conductivity 100 and RTD 102.
 None yet. Direct mode needs none; proxy mode needs Nano firmware that
 relays EZO traffic.
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
-Slice that drives it high keeps every Slice running. Do not run example sketches that use
-pins 2 to 5: D3 and D4 are INT and SYNC, and D5 is CH1_OFF, which must never
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U4 keeps
+such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
+Do not run example sketches that use pins 2 to 5: D3 and D4 are INT and SYNC, and D5 is CH1_OFF, which must never
 be driven high.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 

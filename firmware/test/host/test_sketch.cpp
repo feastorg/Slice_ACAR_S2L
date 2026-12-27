@@ -4,7 +4,7 @@
 #include "check.h"
 #include "../../src/main.cpp"
 
-static const int STOP = 2, OFF = 5, TX = 7, RX = 8, LED = 12;
+static const int STOP = 2, OFF = 5, TX = 7, RX = 8;
 
 static bool offDriven = false; // OFF was HIGH from the Nano: as an output or a pull-up
 static bool wire = false;      // the jumper from J3 pin 4 to pin 5
@@ -47,7 +47,7 @@ static std::string type(const std::string &s)
     toEzo = ezo.out;
     return Serial.out;
 }
-static bool ledIs(int r, int g, int b) { return hostLed[0] == g && hostLed[1] == r && hostLed[2] == b; }
+static bool ledIs(int r, int g, int b) { return bsc_host_led_frame[0] == g && bsc_host_led_frame[1] == r && bsc_host_led_frame[2] == b; }
 static bool isOff() { return hostMode[OFF] == OUTPUT && hostLevel[OFF] == LOW; }
 static bool isOn() { return hostMode[OFF] == INPUT; }
 
@@ -64,7 +64,7 @@ int main()
     hostOnRead = nullptr;
     CHECK(blue && ledIs(0, 0, 50) && hostMs >= 1000);
     CHECK(hostMode[STOP] == INPUT && hostMode[3] == INPUT && hostMode[4] == INPUT);
-    CHECK(hostMode[LED] == OUTPUT && hostLevel[LED] == LOW);
+    CHECK(bsc_host_led_pin == 12);
     CHECK(isOn());
     for (int p : {0, 1, 6, 9, 10, 11, 13, 18, 19})
         CHECK(hostMode[p] == -1);
@@ -75,15 +75,15 @@ int main()
     // The LED, and a frame only when the colour changes.
     run(1);
     CHECK(ledIs(50, 0, 0));
-    hostLedBytes = hostWdtResets = 0;
+    bsc_host_led_writes = hostWdtResets = 0;
     run(100);
-    CHECK(hostLedBytes == 0 && hostWdtResets == 100);
+    CHECK(bsc_host_led_writes == 0 && hostWdtResets == 100);
     CHECK(type("d2\r") == "D2=0\r\n" && toEzo.empty());
     hostLevel[STOP] = HIGH;
     run(20);
     CHECK(ledIs(50, 0, 0));
     run(20);
-    CHECK(ledIs(0, 25, 0) && hostLedBytes == 3 && !hostLedTorn && !hostMasked);
+    CHECK(ledIs(0, 25, 0) && bsc_host_led_writes == 1);
     CHECK(type("d2\r") == "D2=1\r\n" && toEzo.empty());
 
     // Its own words, with each line end and in any case. None goes to the EZO.

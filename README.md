@@ -69,7 +69,7 @@ impedance) turns them on. Do not drive it high: a 5 V high would reach a
 is CH1_OFF: LOW at start switches the carrier and its EZO off, and the EZO is gone
 from the bus as if it were broken. Each colour change then puts 5 V pulses on that line, which must
 never be driven high. The status LED is on D12 and stays dark.
-The test sketch has its own code for it.
+Use `bsc::StatusLedOn<12>`, in bread-slice-core from 0.2.2 on, as the test sketch does.
 
 ## Status
 

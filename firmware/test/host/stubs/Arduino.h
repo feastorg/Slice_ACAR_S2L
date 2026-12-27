@@ -44,20 +44,6 @@ inline void digitalWrite(uint8_t pin, uint8_t level)
         hostOnPin(pin);
 }
 
-inline bool hostMasked = false;
-inline void noInterrupts() { hostMasked = true; }
-inline void interrupts() { hostMasked = false; }
-
-// The status LED: the last three bytes, and whether an interrupt could have come between.
-inline uint8_t hostLed[3];
-inline int hostLedBytes = 0;
-inline bool hostLedTorn = false;
-inline void hostLedByte(uint8_t v)
-{
-    hostLed[hostLedBytes++ % 3] = v;
-    hostLedTorn |= !hostMasked;
-}
-
 #define F(s) (s)
 
 #define SERIAL_TX_BUFFER_SIZE 64

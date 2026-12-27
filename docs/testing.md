@@ -175,8 +175,8 @@ This Slice drives nothing on a stop: the EZO goes on measuring. It must read the
     probe, and store it as its datasheet says.
 
 **A board that passes this page is still not ready for** the `3V3 I2C` end with a host: that needs a 3.3 V
-bus and an EZO set to I2C with its own address (README, "Modes"). The test sketch does not talk to the
-bus, so nothing there can read the EZO in `5V UART` mode either. J1, INT and SYNC have not been tested,
+bus, which no supported Loaf has (README, "Modes"). The test sketch does not talk to the bus, so the
+Loaf's controller cannot read the EZO in `5V UART` mode either. J1, INT and SYNC have not been tested,
 and nobody has tried the closed case with a mated probe plug. Steps 12 and 18 show that nothing leaks at a
 few volts, not that the isolation holds a surge.
 

@@ -1,12 +1,164 @@
 ---
-title: "Testing Instructions"
-description: "First checks for the 1-channel EZO carrier."
+title: "Testing"
+description: "First power-up and results."
 ---
 
-No board has been built, so there are no bench records yet.
+# Testing
 
-## First power-up
+The board is not built, so nothing has been measured. If a step fails, switch off, do what it says, and
+repeat it before you go on.
 
-1. With this Slice alone on the Loaf and nothing on its outputs: USB in, then switch the 12 V on,
-   with an oscilloscope on +5V. The peak stays under 5.5 V. This once: normally switch the Loaf on
-   first.
+- **You need** a Nano with a test sketch; a bench supply for 12 V with a current limit and an output
+  switch; a meter; an oscilloscope; 1 kΩ on two clip leads, the **stop lead**; another 1 kΩ with thin
+  leads; a female-female jumper wire; and from step 12 on the Atlas carrier, changed as the README says
+  ("Fitting the carrier"), its five-wire cable, one EZO circuit that is still in UART mode at 9600 as it
+  is delivered, its SMA probe, and that probe's calibration solution in a beaker.
+- **The test sketch** does not exist yet. It needs about thirty lines: `Serial` at 115200;
+  `SoftwareSerial` at 9600 with receive on D8 and transmit on D7, each side copied to the other; D2, D3,
+  D4 and D5 as inputs with no pull-up; the line `off` makes D5 an output LOW, the line `on` makes it an
+  input again, never an output HIGH; the line `d2` prints D2; the line `loop` sets D7 LOW, then HIGH, and
+  prints D8 each time; and D1 green through an ordinary WS2812B library on **D12**. Do not use `StatusLed`
+  of bread-slice-core: it drives D5, the carrier's OFF. Load it with the Nano on the desk.
+- **What can hurt.** This board has no dangerous voltage. The board can be destroyed: nothing protects U1
+  against reversed polarity, and 12 V on a signal pin destroys the Nano. A carrier cable turned round puts
+  the supply on a data pin.
+- **"Switch off"** means: take the USB cable out, switch the 12 V off, and wait until +5V reads under 0.5
+  V. **If something smokes or gets hot: the 12 V first, at the supply's output switch, then USB.**
+- **Where to clip.** Ground is pin 3 of J3, or pin 1 of J2. Oscilloscope ground only there. **Never on the
+  carrier's SMA jack:** its shell belongs to the isolated side, and an oscilloscope's ground there would
+  join probe and earth. "+12V" is the end of D2 nearer the bus socket J2, "+5V" the Nano's 5V pin, "+3V3"
+  the end of C6 nearer the board's top edge. J3's pin 1 is the end at the word `VCC`.
+
+## Before power
+
+1. **Look.** Lay the board on something that does not conduct, with the Nano, the carrier and its cable
+   off. D2: the band faces C14. C14: plus at the "+". U2: the wide tab away from the board's top edge. JP1
+   to JP4 are bridged. SW1's slider stands at the end marked `5V UART`.
+2. **Measure,** meter on ohms. A climbing reading can take a minute.
+
+   | Red lead | Black lead | Good | If not |
+   | --- | --- | --- | --- |
+   | +12V | GND | climbs above 10 kΩ | near 0: a short, or C1 |
+   | +5V (socket, 5V) | GND | climbs above 1 kΩ | near 0: a short near U1, L1, D1 or U2 |
+   | +3V3 | GND | climbs above 1 kΩ | near 0: a short near U2, C6 or J1 |
+   | +5V | +3V3 | climbs above 1 kΩ | near 0: a bridge at U2 or SW1 |
+   | U1 pin 1 (back, at `*`), on the pin itself | +5V | under 1 Ω | open: solder it. Without it +5V follows the 12 V and destroys D1, U2 and U3 |
+   | J3 pins 2, 4 and 5, one by one | J3 pin 3 | above 1 kΩ | near 0: a bridge at J3 or U3 |
+
+## First power
+
+Supply minus to J2 pin 1 ("GND", at the end toward the board's top edge), plus to J2 pin 2 ("12V"),
+**limit 0.2 A**. Check the polarity at the wire ends with the meter first. Pin 3, beside the plus, is the
+bus clock SCL: 12 V must not touch it. Use the output switch, not a live plug.
+
+3. Nano out. Set 6 V and switch on: +5V stays near 0 V. Raise it slowly to 12 V: +5V comes at 7.1 to 8.1 V
+   and reads 4.95 to 5.10 V, +3V3 reads 3.2 to 3.4 V, J3 pin 1 reads the same as +5V, the socket's VIN
+   reads 11.0 to 11.8 V, and under 0.05 A flows. Lower the supply: +5V goes at 6.1 to 7.4 V.
+   - +5V above 5.2 V: the 12 V off at once, then check U1's pin 1. Supply at its limit: back to step 2.
+   - +5V missing, or at other voltages: check R4, R5, U1 and L1. +3V3 wrong: check U2 before anything goes
+     on J1 or J3. VIN near 0: D2 is turned round.
+4. **The `3V3 I2C` end.** Switch off, slide SW1 there, switch on: J3 pin 1 reads 3.2 to 3.4 V, and the end
+   of R1 nearer U3 reads 0 V. Now the second 1 kΩ from J3 pin 1 to J3 pin 4: J2 pin 4 ("SDA") reads 3.2 to
+   3.4 V, and pin 3 ("SCL") does not. Move it to J3 pin 5: now SCL reads 3.2 to 3.4 V, and SDA does not.
+   - J3 pin 1 at 5 V: SW1's marks or joints are wrong. Never plug a carrier in there. SDA and SCL changed
+     over, or neither: check U3.
+5. **The `5V UART` end.** Switch off, slide SW1 back, switch on: J3 pin 1 reads the same as +5V, and the
+   end of R1 nearer U3 the same. The 1 kΩ from pin 1 to pin 4, then to pin 5: SDA and SCL both stay under
+   0.5 V. This is what keeps a 5 V carrier off the bus. SW1 stays at this end for the rest of the page.
+   - SDA or SCL rises: check U3 and R1. In both cases switch off and take the 1 kΩ off.
+
+## USB and 12 V together
+
+6. Put the Nano in, its USB socket over the word "USB". No Loaf, limit 0.3 A. USB in, 12 V off: +5V reads
+   4.3 to 4.9 V (calculated), and +12V about 4 V, or less with the supply connected. D1 is green.
+   - +5V outside 4 to 5.3 V: USB out, back to step 2. D1 dark: check D1, and that the sketch uses D12.
+7. Oscilloscope on +5V, single shot, trigger at 5.3 V. Switch the 12 V on with USB in: the peak stays
+   under 5.5 V, and +5V then reads 4.95 to 5.10 V. This once: normally the 12 V comes first. Switch the 12
+   V off, wait 10 s, and repeat with the trigger halfway between the two readings of +5V: it must fire, or
+   the first result proves nothing.
+   - Above 5.5 V: check R4 and R5, and until then never have USB and 12 V on together.
+
+## Functions, without the carrier
+
+From here on: 12 V on first, then USB.
+
+8. **The data path.** `loop` prints 1 and 1, from the pull-up that `SoftwareSerial` puts on D8. Switch
+   off, join J3 pins 4 and 5 with the jumper wire, switch on: `loop` prints 0 and 1. If not: check U3, R1
+   and SW1. 0 and 1 without the wire: a bridge at J3. In both cases switch off and take the wire off.
+9. **OFF.** The second 1 kΩ from J3 pin 1 to pin 2: pin 2 reads about 5 V, `off` brings it under 0.3 V,
+   `on` back to about 5 V. If not: the sketch's D5, or the Nano's seat. Then switch off and take the 1 kΩ
+   off.
+
+## E-stop
+
+This Slice drives nothing on a stop: the EZO goes on measuring. It must read the line.
+
+10. J2 pin 6 ("ESTOP") open: it reads 0 V, and `d2` prints 0. Switch off, clip the stop lead from the
+    Nano's 5V pin through its 1 kΩ to J2 pin 6, and check that it touches neither pin 5, which is GND, nor
+    pin 7. Never leave the 1 kΩ out. Switch on: pin 6 reads about 4.9 V, `d2` prints 1. Take the clip off
+    pin 6: 0.
+    - Always 0: check R3, R6 and U4. Always 1: check R2 and U4. In both cases switch off and take the stop
+      lead off before you go on.
+11. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and take the supply wires
+    off. Seat the Slice with the Loaf off. Loaf on, then USB. Stop released: `d2` prints 1. Pressed: 0.
+    Released: 1. USB out **first**, then the Loaf off, and the Slice back on the bench supply.
+    - Wrong only here: check the Slice's seat and the Loaf's e-stop.
+
+## The carrier
+
+12. **On the desk,** no EZO, no cable, meter on ohms: from the SMA jack's shell to the carrier's GND pin
+    no reading, above 20 MΩ. Then from the ring of each mounting hole to the shell, and to the GND pin:
+    write down which it joins, if any. Atlas's datasheet does not say.
+    - A reading between shell and GND: the carrier isolates nothing. Do not use it.
+13. **The cable.** Everything off. Carrier on its standoffs as the README says, `SMA` toward the `SMA` on
+    the board. Cable on. Before power, with the meter: J3 pin 1 to the carrier's VCC, pin 2 to OFF, pin 3
+    to GND, pin 4 to TX, pin 5 to RX, each under 1 Ω. Turned round: turn it. The standoffs must not touch
+    any part.
+14. **Without an EZO.** Take the cable off J3, switch on and note the supply's current. Switch off, put
+    the cable back, pin 1 to VCC, and switch on: the carrier takes 15 mA at 5 V (datasheet), about 8 mA
+    more at 12 V (calculated). J3 pin 1 stays above 4.9 V. `off`: the current falls by about 6 mA. `on`:
+    it comes back.
+    - Much more current: switch off, and check the cable again.
+15. **With the EZO,** limit 0.3 A. Switch off, plug it in the way its own pin names say, no probe. Switch
+    on: its LED is green, blinking cyan at each reading. Type `C,0`, then `i`: it answers `?i`, its type
+    and a version, then `*OK`. `Status` ends in the EZO's own supply, about 3.9 V, which the carrier
+    makes. The Slice's 12 V current is 25 to 45 mA higher than without the carrier (calculated from 53 to
+    82 mA at 5 V).
+    - LED blue: it is in I2C mode. Change it back as its datasheet says ("Change to UART mode"). No
+      answer: SW1, and TX and RX of the cable. LED dark: `on`.
+    - `off`: its LED goes dark and it does not answer. `on`: `*RE`, and it answers again.
+16. **An hour in the case,** the EZO in, `C,1`: a reading comes every second and never stops. Note +5V and
+    the supply's current at the start and the end: neither moves by more than 2 %. Nothing is too hot to
+    touch. If it stops: note when, whether the Nano restarted, and feel U1.
+
+## Probe
+
+17. Switch off, plug the probe into the SMA jack, and stand it in its calibration solution, in a beaker.
+    Switch on: the reading settles, and lies near the solution's value (an EZO without calibration can be
+    off; calibrate as its datasheet says). Note the supply's current again: conductivity takes more in
+    water than any figure I have.
+    - It does not move between two solutions: the probe, its plug, or the EZO's type. J3 pin 1 under 4.8
+      V: switch off, and check SW1's joints.
+18. **Isolation, with the probe in the water.** Switch off. Meter on ohms: from a metal rod in the same
+    water to J3 pin 3 no reading, above 20 MΩ. If there is one: find the path, wet cable or standoff,
+    before the probe goes near an earthed tank. Then take the rod and the probe out, rinse the probe, and
+    store it as its datasheet says.
+
+**A board that passes this page is still not ready for** the `3V3 I2C` end with a host: that needs a 3.3 V
+bus and an EZO set to I2C with its own address (README, "Modes"). It has no firmware, so nothing on the
+bus can read the EZO in `5V UART` mode either. J1, INT and SYNC have not been tested, and nobody has tried
+the closed case with a mated probe plug.
+
+## Results
+
+| What | Expected | Read | Date |
+| --- | --- | --- | --- |
+| Board number, sketch, EZO type and version, carrier | | | |
+| 3: +5V comes, reads, goes | 7.1 to 8.1 V, 4.95 to 5.10 V, 6.1 to 7.4 V | | |
+| 3: +3V3 | 3.2 to 3.4 V | | |
+| 7: peak on +5V | under 5.5 V | | |
+| 12: what the mounting holes join | | | |
+| 14: current for the carrier alone | about 8 mA at 12 V | | |
+| 15: current with the EZO | 25 to 45 mA at 12 V | | |
+| 17: reading, and current in water | | | |
+| 4, 5, 8 to 11, 13, 16 and 18: as written | yes | | |

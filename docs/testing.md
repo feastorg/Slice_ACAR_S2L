@@ -18,7 +18,9 @@ repeat it before you go on.
   D4 and D5 as inputs with no pull-up; the line `off` makes D5 an output LOW, the line `on` makes it an
   input again, never an output HIGH; the line `d2` prints D2; the line `loop` sets D7 LOW, then HIGH, and
   prints D8 each time; and D1 green through an ordinary WS2812B library on **D12**. Do not use `StatusLed`
-  of bread-slice-core: it drives D5, the carrier's OFF. Load it with the Nano on the desk.
+  of bread-slice-core: it drives D5, the carrier's OFF. Load it with the Nano on the desk. A line ends
+  with a carriage return only: `pio device monitor --eol CR`. The sketch keeps its own words `off`, `on`,
+  `d2` and `loop` and does not pass them to the EZO; it passes no line feed.
 - **What can hurt.** This board has no dangerous voltage. The board can be destroyed: nothing protects U1
   against reversed polarity, and 12 V on a signal pin destroys the Nano. A carrier cable turned round puts
   the supply on a data pin.
@@ -26,14 +28,15 @@ repeat it before you go on.
   V. **If something smokes or gets hot: the 12 V first, at the supply's output switch, then USB.**
 - **Where to clip.** Ground is pin 3 of J3, or pin 1 of J2. Oscilloscope ground only there. **Never on the
   carrier's SMA jack:** its shell belongs to the isolated side, and an oscilloscope's ground there would
-  join probe and earth. "+12V" is the end of D2 nearer the bus socket J2, "+5V" the Nano's 5V pin, "+3V3"
-  the end of C6 nearer the board's top edge. J3's pin 1 is the end at the word `VCC`.
+  join probe and earth. "+12V" is the bare pad of D2, which is not fitted, nearer the bus socket J2, "+5V"
+  the Nano's 5V pin, "+3V3" the end of C6 nearer the board's top edge. J3's pin 1 is the end at the word
+  `VCC`.
 
 ## Before power
 
 1. **Look.** Lay the board on something that does not conduct, with the Nano, the carrier and its cable
-   off. D2: the band faces C14. C14: plus at the "+". U2: the wide tab away from the board's top edge. JP1
-   to JP4 are bridged. SW1's slider stands at the end marked `5V UART`.
+   off. D2, C14 and C15 stay empty. U2: the wide tab away from the board's top edge. JP1 to JP4 are
+   bridged. SW1's slider stands at the end marked `5V UART`.
 2. **Measure,** meter on ohms. A climbing reading can take a minute.
 
    | Red lead | Black lead | Good | If not |
@@ -52,19 +55,21 @@ Supply minus to J2 pin 1 ("GND", at the end toward the board's top edge), plus t
 bus clock SCL: 12 V must not touch it. Use the output switch, not a live plug.
 
 3. Nano out. Set 6 V and switch on: +5V stays near 0 V. Raise it slowly to 12 V: +5V comes at 7.1 to 8.1 V
-   and reads 4.95 to 5.10 V, +3V3 reads 3.2 to 3.4 V, J3 pin 1 reads the same as +5V, the socket's VIN
-   reads 11.0 to 11.8 V, and under 0.05 A flows. Lower the supply: +5V goes at 6.1 to 7.4 V.
-   - +5V above 5.2 V: the 12 V off at once, then check U1's pin 1. Supply at its limit: back to step 2.
+   and reads 4.95 to 5.10 V, +3V3 reads 3.2 to 3.4 V, J3 pin 1 reads the same as +5V, and under 0.05 A
+   flows. Lower the supply: +5V goes at 6.1 to 7.4 V.
+   - +5V above 5.2 V: the 12 V off at once, then check U1's pin 1. From 5.1 to 5.2 V: write it down and go
+     on. Supply at its limit: back to step 2.
    - +5V missing, or at other voltages: check R4, R5, U1 and L1. +3V3 wrong: check U2 before anything goes
-     on J1 or J3. VIN near 0: D2 is turned round.
+     on J1 or J3.
 4. **The `3V3 I2C` end.** Switch off, slide SW1 there, switch on: J3 pin 1 reads 3.2 to 3.4 V, and the end
-   of R1 nearer U3 reads 0 V. Now the second 1 kΩ from J3 pin 1 to J3 pin 4: J2 pin 4 ("SDA") reads 3.2 to
-   3.4 V, and pin 3 ("SCL") does not. Move it to J3 pin 5: now SCL reads 3.2 to 3.4 V, and SDA does not.
+   of R1 nearer U3 reads 0 V. Now the second 1 kΩ from J3 pin 1 to J3 pin 4: JP2 (SDA) reads 3.2 to 3.4 V,
+   and JP1 (SCL) does not. Move it to J3 pin 5: now JP1 reads 3.2 to 3.4 V, and JP2 does not.
    - J3 pin 1 at 5 V: SW1's marks or joints are wrong. Never plug a carrier in there. SDA and SCL changed
      over, or neither: check U3.
 5. **The `5V UART` end.** Switch off, slide SW1 back, switch on: J3 pin 1 reads the same as +5V, and the
-   end of R1 nearer U3 the same. The 1 kΩ from pin 1 to pin 4, then to pin 5: SDA and SCL both stay under
-   0.5 V. This is what keeps a 5 V carrier off the bus. SW1 stays at this end for the rest of the page.
+   end of R1 nearer U3 the same. The 1 kΩ from pin 1 to pin 4, then to pin 5: JP2 (SDA) and JP1 (SCL) both
+   stay under 0.5 V. This is what keeps a 5 V carrier off the bus. SW1 stays at this end for the rest of
+   the page.
    - SDA or SCL rises: check U3 and R1. In both cases switch off and take the 1 kΩ off.
 
 ## USB and 12 V together
@@ -108,7 +113,10 @@ This Slice drives nothing on a stop: the EZO goes on measuring. It must read the
 
 12. **On the desk,** no EZO, no cable, meter on ohms: from the SMA jack's shell to the carrier's GND pin
     no reading, above 20 MΩ. Then from the ring of each mounting hole to the shell, and to the GND pin:
-    write down which it joins, if any. Atlas's datasheet does not say.
+    write down which it joins, if any. Atlas's datasheet does not say. A ring that joins the shell puts
+    its standoff and screws on the probe's side: no clip, no earthed metal and no metal part of a case may
+    touch them. If one ring joins the shell and another the GND pin, nothing metal may join those two
+    standoffs, or the isolation is gone. If one ring joins both, do not use the carrier.
     - A reading between shell and GND: the carrier isolates nothing. Do not use it.
 13. **The cable.** Everything off. Carrier on its standoffs as the README says, `SMA` toward the `SMA` on
     the board. Cable on. Before power, with the meter: J3 pin 1 to the carrier's VCC, pin 2 to OFF, pin 3
@@ -117,19 +125,20 @@ This Slice drives nothing on a stop: the EZO goes on measuring. It must read the
 14. **Without an EZO.** Take the cable off J3, switch on and note the supply's current. Switch off, put
     the cable back, pin 1 to VCC, and switch on: the carrier takes 15 mA at 5 V (datasheet), about 8 mA
     more at 12 V (calculated). J3 pin 1 stays above 4.9 V. `off`: the current falls by about 6 mA. `on`:
-    it comes back.
+    it comes back. If the supply shows only 10 mA steps, put the meter in the plus lead, on its mA range,
+    with the 12 V off. Move its lead back to volts afterwards.
     - Much more current: switch off, and check the cable again.
 15. **With the EZO,** limit 0.3 A. Switch off, plug it in the way its own pin names say, no probe. Switch
     on: its LED is green, blinking cyan at each reading. Type `C,0`, then `i`: it answers `?i`, its type
     and a version, then `*OK`. `Status` ends in the EZO's own supply, about 3.9 V, which the carrier
     makes. The Slice's 12 V current is 25 to 45 mA higher than without the carrier (calculated from 53 to
     82 mA at 5 V).
-    - LED blue: it is in I2C mode. Change it back as its datasheet says ("Change to UART mode"). No
-      answer: SW1, and TX and RX of the cable. LED dark: `on`.
+    - `*ER`: the monitor also sends a line feed. LED blue: it is in I2C mode. Change it back as its
+      datasheet says ("Change to UART mode"). No answer: SW1, and TX and RX of the cable. LED dark: `on`.
     - `off`: its LED goes dark and it does not answer. `on`: `*RE`, and it answers again.
 16. **An hour in the case,** the EZO in, `C,1`: a reading comes every second and never stops. Note +5V and
-    the supply's current at the start and the end: neither moves by more than 2 %. Nothing is too hot to
-    touch. If it stops: note when, whether the Nano restarted, and feel U1.
+    the supply's current at the start and the end: +5V moves by less than 0.1 V, the current by less than
+    10 mA. Nothing is too hot to touch. If it stops: note when, whether the Nano restarted, and feel U1.
 
 ## Probe
 
@@ -147,7 +156,8 @@ This Slice drives nothing on a stop: the EZO goes on measuring. It must read the
 **A board that passes this page is still not ready for** the `3V3 I2C` end with a host: that needs a 3.3 V
 bus and an EZO set to I2C with its own address (README, "Modes"). It has no firmware, so nothing on the
 bus can read the EZO in `5V UART` mode either. J1, INT and SYNC have not been tested, and nobody has tried
-the closed case with a mated probe plug.
+the closed case with a mated probe plug. Steps 12 and 18 show that nothing leaks at a few volts, not that
+the isolation holds a surge.
 
 ## Results
 

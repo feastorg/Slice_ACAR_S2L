@@ -69,6 +69,7 @@ impedance) turns them on. Do not drive it high: a 5 V high would reach a
 is CH1_OFF: LOW at start switches the carrier and its EZO off, and the EZO is gone
 from the bus as if it were broken. Each colour change then puts 5 V pulses on that line, which must
 never be driven high. The status LED is on D12 and stays dark.
+The test sketch has its own code for it.
 
 ## Status
 
@@ -142,8 +143,11 @@ pH 99, conductivity 100 and RTD 102.
 
 ### Firmware
 
-None yet. Direct mode needs none; proxy mode needs Nano firmware that
-relays EZO traffic.
+Only a bench test sketch, a PlatformIO project in `firmware/`. It passes text between
+USB and the EZO in `5V UART` mode, switches the carrier off and on, and reads the e-stop
+input, for the steps of [`docs/testing.md`](docs/testing.md). It has not run on hardware.
+Direct mode needs no firmware; proxy mode needs Nano firmware that relays EZO traffic to
+the slot bus, which does not exist yet.
 
 **D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U4 keeps
 such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
